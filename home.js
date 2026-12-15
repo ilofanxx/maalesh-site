@@ -24,3 +24,11 @@ document.querySelectorAll('.rv').forEach(el=>{
 const sticky=document.getElementById('sticky'),seen=new Set();
 const so=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));sticky.classList.toggle('on',seen.size===0)},{threshold:.2});
 so.observe(document.getElementById('hero-cta'));so.observe(document.getElementById('download'));
+
+/* the visitor's own store first, sticky button straight to it */
+(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+const A='https://apps.apple.com/app/id6847110220',G='https://play.google.com/store/apps/details?id=com.maalesh.app';
+if(ios)document.querySelectorAll('.cta-row').forEach(r=>{const b=r.querySelector('.ios-btn');b&&r.prepend(b)});
+const st=document.getElementById('sticky');if(!st)return;
+if(ios){st.href=A;st.target='_blank';st.querySelector('svg').outerHTML=document.querySelector('.ios-btn svg').outerHTML}
+else if(and){st.href=G;st.target='_blank'}})();
